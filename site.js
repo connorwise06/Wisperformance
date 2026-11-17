@@ -113,6 +113,40 @@
   });
 })();
 
+// Free program form: sign up with Kit in the background and show a thank-you
+// on the page. Without fetch, the form posts to Kit normally in a new tab.
+(function () {
+  var form = document.getElementById('free-form');
+  var thanks = document.getElementById('free-thanks');
+  if (!form || !thanks || !window.fetch || !window.FormData) return;
+  var btn = form.querySelector('button');
+  var err = form.parentElement.querySelector('.free-form-error');
+  var label = btn ? btn.innerHTML : '';
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (err) err.hidden = true;
+    if (btn) { btn.disabled = true; btn.textContent = 'SENDING…'; }
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j }; }); })
+      .then(function (r) {
+        var j = r.j || {};
+        if (!r.ok) throw new Error('kit');
+        if (j.status === 'quarantined' && j.url) {
+          // Kit sometimes wants a quick "are you human" check before it sends the email
+          thanks.querySelector('strong').textContent = 'One quick step';
+          thanks.querySelector('span').innerHTML = 'Kit needs a quick check before it sends your program. <a href="' + j.url + '" target="_blank" rel="noopener">Confirm here &rarr;</a>';
+        } else if (j.status !== 'success') throw new Error('kit');
+        form.hidden = true;
+        thanks.hidden = false;
+        thanks.focus();
+      })
+      .catch(function () {
+        if (btn) { btn.disabled = false; btn.innerHTML = label; }
+        if (err) err.hidden = false;
+      });
+  });
+})();
+
 // Cards with data-href open their page when clicked anywhere,
 // except on the buttons and links inside them, which keep doing their own thing.
 (function () {
