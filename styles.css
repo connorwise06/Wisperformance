@@ -1671,3 +1671,25 @@
     .free-thanks span { color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.5; }
     .free-thanks a { color: var(--accent); font-weight: 700; }
     @media (max-width: 560px) { .free-form { flex-direction: column; } .free-form .btn-free { width: 100%; text-align: center; } }
+
+    /* Performance Lab: programs that aren't out yet */
+    .lab-prog--soon { cursor: default; }
+    .lab-prog--soon:hover { transform: none; border-color: var(--card-border); box-shadow: none; }
+    .lab-prog--soon::after { display: none; }
+    .lab-prog--soon h3, .lab-prog--soon > p, .lab-prog--soon .lab-prog-logo { opacity: 0.75; }
+    .lab-prog-tags span.lab-soon { color: #fff !important; background: var(--accent) !important; border-color: var(--accent) !important; }
+
+    /* program pop-ups: what a week looks like */
+    .lab-week { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .lab-week li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid var(--card-border); color: #fff; font-size: 15px; font-weight: 600; line-height: 1.3; }
+    .lab-week li span { flex: none; min-width: 58px; font: 700 11px var(--mono); letter-spacing: 1.5px; color: var(--accent); }
+    .lab-week li.is-opt { border-style: dashed; color: rgba(255,255,255,0.7); }
+    .lab-week li.is-opt span { color: var(--gray); }
+    .lab-week-note { color: var(--gray); font-size: 13px; margin: 0 0 8px; }
+    @media (max-width: 560px) { .lab-week { grid-template-columns: 1fr; } }
+    /* program pop-ups: straight answers (who, what you need, how long...) */
+    .lab-facts { margin: 0 0 8px; display: grid; gap: 0; border-top: 1px solid var(--card-border); }
+    .lab-facts > div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--card-border); }
+    .lab-facts dt { font: 700 11px var(--mono); letter-spacing: 1.5px; color: var(--accent); padding-top: 3px; }
+    .lab-facts dd { margin: 0; color: rgba(255,255,255,0.85); font-size: 15px; line-height: 1.5; }
+    @media (max-width: 560px) { .lab-facts > div { grid-template-columns: 1fr; gap: 4px; } }
